@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>OTTI Contract Language Grammar Code Explanation via SVG</title>
+</head>
+<body>
+
+<svg width="1000" height="1900"
+     viewBox="0 0 1000 1900"
+     xmlns="http://www.w3.org/2000/svg">
+
+  <style>
+    /* Hover blocks are initially transparent */
+    .hover-block {
+      fill: transparent;
+      transition: fill 0.2s;
+    }
+    /* On hover, slightly gray the region */
+    .hover-block:hover {
+      fill: #e0e0e0;
+    }
+    text {
+      font-family: monospace;
+      font-size: 14px;
+    }
+  </style>
+  <!-- 
+    2) Outermost group highlighting the entirity of the code 'contractual-element' token 
+       - This rectangle is is the longest in height (covers y=35..85)
+       - Extends similarly farthest to the right (width=500 instead of 570)
+  -->
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="10"
+          width="900" height="1863">
+        <title>Lines 1-92 comprise the entire program. 
+
+The program is the active template, in that it contains both the grammar, and
+the code to apply it.
+
+The grammar is the template.
+
+The code to apply the template, and respond to the results is located in the
+MAIN subroutine that follows the template definition. It provides the activity
+of the active template.
+
+In this prototype, the activity is merely pulling in a file, applying the
+grammar, and making a determination of whether the file fits the grammar.
+Activity could be extended in any arbitrary way.
+
+The grammar contains OTTI data as it was supplied in "SCLWG - 9 Aug 23 SIF.pptx"
+(linked at the start of "An Example of Contract Language in a Grammar", a
+section in this document). It can contain any of the tokens referenced in this
+section. A reference is a name of a token, in angle brackets:
+
+"&lt;network-access&gt;",
+"&lt;planning&gt;", 
+"&lt;sme-support&gt;",
+"&lt;data-rights&gt;".
+
+The actual definition, or declaration, referenced by each of these angle
+bracketed references, occurs in the next 4 blocks of this grammar. 
+
+Each begins with the keyword "token", then the name of the token (without
+angle brackets ("&lt;&gt;").
+
+It is important to note that this continues a trend of "decomposition" which
+allows each token to be more and more finely defined. can be infinite. 
+        </title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+  <g id="functionDefinition">
+    <rect class="hover-block"
+          x="5" y="10"
+          width="850" height="42">
+      <title>These two lines are basic housekeeping for the script. </title>
+    </rect>
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="70"
+          width="850" height="1423">
+        <title>Lines 4-74 are the grammar. The grammar forms the template to which the
+submitted document is compared. 
+
+There could be numerous grammars, each checking different aspects of language. 
+
+Looking at the grammar here, note that it is entirely made up of smallar blocks
+of code introduced by the keyword @code{token}. As described in Section 3, 
+Grammars, these could also have been @code{regex}, or @code{rule}, but
+@code{token} is the most-often used. 
+        </title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+  <!-- 
+    2) Outermost group highlighting the entirity of the code 'contractual-element' token 
+       - This rectangle is is the longest in height (covers y=35..85)
+       - Extends similarly farthest to the right (width=500 instead of 570)
+  -->
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="1510"
+          width="850" height="342">
+        <title>Lines 76-92 are the procedural code that pulls in the file to be tested,
+applies the grammar to the file (parses it), and decides what action to take
+based on the outcome.</title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="90"
+          width="800" height="123">
+        <title>Lines 5-10 comprise the top-most element of the grammar, hence the 
+convention of naming it "TOP". This element (and each that follows in this
+grammar) is defined as a "token", as opposed to a "regex" or a "rule".
+
+As described in section "3 Grammars" of this document, a token assumes no
+backtracking. This means that it will not try, then retry different possible
+branches of the expression before determining a failure to match. This fact
+makes a "token" the fastest of the three to to reach a conclusion.
+
+Also remember that whitespace, including line-ends, is insignificant in the
+context of a token. It is often used for clarity. The fact that each of the
+elements is split across different lines:
+
+    ^
+    &lt;contractual-element&gt;+
+    .*
+    $ 
+
+adds clarity to the code listing, but does not affect their sequential 
+matching. 
+
+This listing describes that this token applies from the start of the file,
+contains one or more contractual elements, potentially some random text, to the
+end of the file.
+
+The "contractual-element" is described in the next block, the token definition
+that starts with the keyword "token", followed by the 
+This style of "decomposing" the grammar into finer and finer gradiations is
+typical to a grammar. 
+        </title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+  <!-- 
+    2) Outermost group highlighting the entirity of the code 'contractual-element' token 
+       - This rectangle is is the longest in height (covers y=35..85)
+       - Extends similarly farthest to the right (width=500 instead of 570)
+  -->
+
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="230"
+          width="800" height="123">
+        <title>Lines 12-17 comprise the contractual element block that is specific to the
+OTTI data as it was supplied in "SCLWG - 9 Aug 23 SIF.pptx", linked at the
+start of "An Example of Contract Language in a Grammar", a section in 
+this document. It can contain any of the tokens referenced. A reference
+is a name of a token in angle brackets:
+
+    "&lt;network-access&gt;",
+    "&lt;planning&gt;", 
+    "&lt;sme-support&gt;",
+    "&lt;data-rights&gt;".
+
+The vertical bars ("|") indicate that the tokens are logically or'ed to each
+other, so a match with any one, OR another will pass.
+
+The actual definition, or declaration, referenced by each of these angle
+bracketed references, occurs in the next 4 blocks of this grammar.
+
+Each begins with the keyword "token", then the name of the token without
+angle brackets ("&lt;&gt;").
+
+It is important to note that this continues a trend of "decomposition" which
+allows each can be infinite. 
+        </title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="370"
+          width="800" height="223">
+        <title>Lines 19-29 define the "network-access" token. This, and the next three
+tokens:
+
+    planning,
+    sme-support,
+    data-rights,
+
+are mostly at the individual character level. The exceptions to treating 
+characters individually are the references to:
+
+    &lt;contractor-shall&gt;
+    &lt;binom-and&gt;
+    &lt;m-and-s&gt;
+
+which are used to contain either phrases that are either redundant to fully 
+type out each time, or may be subject to alternatives, such as "and" vs. "&",
+or "mod & sim" vs. "modeling and simulation".</title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="610"
+          width="800" height="163">
+        <title>Lines 31-38 comprise the "planning" token. The following
+language would pass: "The contractor shall assemble, integrate, and test 
+software and hardware, prior to installation."
+
+Variation from this is allowed, and would include written out "and", or 
+ampersand ("&") between "software" and "hardware" per the reference 
+"&lt;binom-and&gt;". 
+
+This token would also allow multiple whitespace (permitted by "\s+").</title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="790"
+          width="800" height="180">
+        <title>Lines 40-48 comprise the sme-support token. This token introduces the use
+of the adverb colon i (":i") to turn on case-insensitivity, and the negation of
+it, colon bang i (":!i"), to turn off case insensitivity. In this case, they
+surround the abbreviation SME for subject matter expert. </title>
+    </rect>
+  </g>
+
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="990"
+          width="800" height="223">
+        <title>Lines 50-60 comprise the data-rights token. Among the four tokens specific
+to actual contract language:
+
+    network-access,
+    planning,
+    sme-support,
+    data-rights,
+
+this one, data-rights, has:
+
+    its own alternation, in "[unlimited|government]",
+    the most instances of further decomposed language, with:
+        &lt;contractor-shall&gt;
+        &lt;m-and-s&gt;
+            and
+        &lt;binom-and&gt;
+
+    
+</title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="1230"
+          width="800" height="60">
+        <title>Lines 62-64 define the "The contractor shall" phrase. This is primarily to 
+ensure that the language is precisely the same in each instance, since it is 
+used so much.</title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+ 
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="1310"
+          width="800" height="80">
+        <title>Lines 66-69 effect a match of either "and" or ampersand ("&"). This alternation
+would typically happen between two terms that customarily go together, such as
+"modeling" with "simulation", "verification" with "validation", "software" with
+"hardware", and so on.
+
+Note that the mention of ampersand ("&") is single quoted, to make it a match
+an actual literal ampersand character. Without single quoting, the ampersand 
+signifies a logical OR, which does not make sense in this context. </title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="1410"
+          width="800" height="60">
+        <title>Lines 71-73 comprise the "m-and-s" token definition. Existing contract language
+examples use a short acronym, "M&S". In some contexts, such as at first use,
+this would he non-conformant with the convention of spelling out an acronym at
+first use. 
+
+The pattern given here permits contract language that spells out the acronym
+fully, partially, or minimally, as well as spelling it out with a parenthetic
+mention of the minimal acronym. 
+
+To see an explanation of what each token does, mouse directly over them.
+        </title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="1510"
+          width="800" height="20">
+        <title>This line is a MAIN declaration. In Raku/Perl6, declaring a MAIN subroutine
+is optional, but provides numerous positives. 
+
+Among them are automatic handling of command line arguments. We take advantage
+of this to allow passing the name of a target file to parse. Here the formal
+parameter for the taget file to parse is $file-name.
+        </title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="1550"
+          width="800" height="100">
+        <title>This block of code handles, with error checking, pulling in the contents of
+the input file. It tries to pull in the entire file (slurp) and if an error
+occurs it outputs an error message, identifying the problem. 
+        </title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="1670"
+          width="800" height="160">
+        <title>This block of code executes the parse on the file content, and stores the 
+result in a variable. 
+
+The code then tests the variable, and either says that the file passed, or that
+it failed parsing.
+        </title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+
+
+  <g id="functionDefinition">
+    <rect class="hover-block"
+          x="5" y="10"
+          width="750" height="22">
+      <title>Line 1 ensures that the script uses Perl 6 (also known as Raku). </title>
+    </rect>
+  <g id="functionDefinition">
+    <rect class="hover-block"
+          x="5" y="32"
+          width="750" height="22">
+      <title>Line 2, when uncommented, as it is here, includes a diagnostic library called 
+Grammar::Tracer. This library causes the applied grammar to print out a trace
+of the stages of comparison it makes. As long as no error is met, the trace
+will show the descent of the parse through each token. If cycles are built in,
+as they are here with the "&lt;contractual-element&gt;+", it will also show
+progress through each cycle.
+
+If an error is encountered, the trace will stop, and the developer or user can
+infer from the stopping place where the error occurred. 
+
+The trace can be turned off, for production use by commenting this line with a
+pound sign or hash at the start ("# use Grammar::Tracer"). But, it can be
+useful, uncommented, either for demonstration (as we are using it here), or for
+debugging. An active template in later stages of development could use
+procedural code in MAIN or referenced from MAIN to effect a response. 
+
+If an error occurs, the trace printout will halt with a trail leading up to 
+the token where the error occurred. The developer, or tester can focus on that
+token to determine what went wrong. Bear in mind that the error can occur in
+the grammar, or in the document under test.
+
+Theoretically, the grammar developer will correct all grammar errors during
+development. Also at this time the developer will write out a test file
+containing matches and variations on them.</title>
+    </rect>
+ </g>
+  <g id="functionDefinition">
+    <rect class="hover-block"
+          x="5" y="70"
+          width="800" height="22">
+      <title>Grammars can be arbitrarily named, and the name should reflect some meaningful
+aspect of the context.  This particular grammar is based on language for the
+operational test & training infrastructure (OTTI) domain. So, I chose to name
+it "OTTI". 
+
+If contract language differs between domains, it would be possible to extend
+this active template to discern between domains, based on the contract language
+found. If there are only a few differences between contract language for
+different domains, it would also be possible for several different grammars to
+draw on a common repository for contract language</title>
+    </rect>
+ </g>
+
+ 
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="390"
+          width="750" height="22">
+        <title>Line 20. It's expected that the statements tested be separated from each other by one 
+or more blank lines. The backslash n star ("\n*") allows for that.</title>
+    </rect>
+    <rect class="hover-block"
+          x="5" y="630"
+          width="750" height="22">
+        <title>Line 32. It's expected that the statements tested be separated from each other by one 
+or more blank lines. The backslash n star ("\n*") allows for that.</title>
+    </rect>
+    <rect class="hover-block"
+          x="5" y="810"
+          width="750" height="22">
+        <title>Line 41. It's expected that the statements tested be separated from each other by one 
+or more blank lines. The backslash n star ("\n*") allows for that.</title>
+    </rect>
+    <rect class="hover-block"
+          x="5" y="1010"
+          width="750" height="22">
+        <title>Line 51. It's expected that the statements tested be separated from each other by one 
+or more blank lines. The backslash n star ("\n*") allows for that.</title>
+    </rect>
+  </g>
+
+  <g id="contractual-element-def-3">
+    <rect class="hover-block"
+          x="5" y="550"
+          width="750" height="22">
+        <title>Line 28. This uncommented line is a diagnostic that will print the entire text matching 
+the pattern in this token. This is useful because Grammar::Tracer only prints
+the first few characters of the match.
+
+The pre-defined variable that holds the match, dollar cent ("$¢"), can be hard
+to type, so I just leave the line in the code, commented, and UN-comment it
+when I need it, as I've done here.
+        </title>
+    </rect>
+  <g id="contractual-element-def-3">
+    <rect class="hover-block"
+          x="5" y="730"
+          width="750" height="22">
+        <title>Line 32. This commented line is a diagnostic that will print the entire text matching 
+the pattern in this token. This is useful because Grammar::Tracer only prints
+the first few characters of the match. This line, if uncommented, will print
+the whole match.
+
+The pre-defined variable that holds the match, dollar cent ("$¢") can be hard
+to type, so I just leave the line in the code, commented.
+        </title>
+    </rect>
+  <g id="contractual-element-def-3">
+    <rect class="hover-block"
+          x="5" y="930"
+          width="750" height="22">
+        <title>Line 47. This commented line is a diagnostic that will print the entire text matching 
+the pattern in this token. This is useful because Grammar::Tracer only prints
+the first few characters of the match. This line, if uncommented, will print
+the whole match.
+
+The pre-defined variable that holds the match, dollar cent ("$¢") can be hard
+to type, so I just leave the line in the code, commented.
+        </title>
+    </rect>
+  <g id="contractual-element-def-3">
+    <rect class="hover-block"
+          x="5" y="1170"
+          width="750" height="22">
+        <title>Line 59. This commented line is a diagnostic that will print the entire text matching 
+the pattern in this token. This is useful because Grammar::Tracer only prints
+the first few characters of the match. This line, if uncommented, will print
+the whole match.
+
+The pre-defined variable that holds the match, dollar cent ("$¢") can be hard
+to type, so I just leave the line in the code, commented.
+        </title>
+    </rect>
+  </g>
+    <!-- Code text lines -->
+    <text xml:space="preserve" x="20" y="0025">  1     <tspan>use<title>The term "use", in Raku/Perl6, pulls in a module or effects a pragma.</title></tspan> <tspan><title>The pragma "v6" was once common before Perl 6 broke compatibility with Perl 5, but is now dated, and unnecessary.</title>v6</tspan><tspan>;<title>A semicolon (";") is a statement separator in Raku/Perl6.</title></tspan></text>
+    <text xml:space="preserve" x="20" y="0045">  2     <tspan>use<title>The term "use", in Raku/Perl6, pulls in a module or effects a pragma.</title></tspan> <tspan>Grammar::Tracer<title>The "Grammar::Tracer" module (also known as a library), effects a colored text trace of the progress of the text through the grammar.</title></tspan>;</text>
+    <text xml:space="preserve" x="20" y="0065">  3      </text>
+    <text xml:space="preserve" x="20" y="0085">  4     <tspan>grammar<title>Here, "grammar" is the Raku/Perl6 keyword to start a grammar. A grammar in Raku/Perl6 is essentially a class, creating an object specialized for parsing. There are many other parallels to classes. The most important for our immediate purposes is that the parsing rules: 
+
+    token
+    regex
+    rule
+
+are essentially methods.</title></tspan> <tspan>OTTI<title>Here, "OTTI" is a name chosen by the developer for the grammar, because the grammar checks for contract language specific to operational test & training infrastructure (OTTI)</title></tspan> {</text>
+    <text xml:space="preserve" x="20" y="0105">  5         token TOP {</text>
+    <text xml:space="preserve" x="20" y="0125">  6             <tspan>^<title>"^", is often called "carat" or "hat". In this context, it is an anchor that indicates "start of line or file".
+    </title>
+    </tspan>
+    </text>
+    <text xml:space="preserve" x="20" y="0145">  7             <tspan>&lt;contractual-element&gt;<title>"&lt;contractual-element&gt;" is a reference (because of the angle brackets). The referent (or, thing referred to) is the "token contractual-element" that is formed in the next block</title></tspan><tspan>+<title>"+" (plus) sign here is a "quantifier" signifying that one or more of the preceding units (in this case, &lt;contractual-element&gt;) are required.</title></tspan></text>
+    <text xml:space="preserve" x="20" y="0165">  8             <tspan>.*<title>Dot (".") here means "any character". Star ("*") is a quantifier that means "none, or any amount of" the preceding character or reference. So, putting them together, dot star (".*"), means none, or any amount of any character. This notation is necessary to finish the match until the end of the file.</title></tspan></text>
+    <text xml:space="preserve" x="20" y="0185">  9             <tspan>$<title>Dollar sign ("$") is, in this context, an anchor that indicates the end of the string or file.</text>
+    <text xml:space="preserve" x="20" y="0205"> 10         }    </text>
+    <text xml:space="preserve" x="20" y="0225"> 11      </text>
+    <text xml:space="preserve" x="20" y="0245"> 12         token contractual-element {</text>
+    <text xml:space="preserve" x="20" y="0265"> 13             <tspan>|<title>A vertical bar denotes an "or" relationship with the other token references.</title></tspan> &lt;network-access&gt;</text>
+    <text xml:space="preserve" x="20" y="0285"> 14             <tspan>|<title>A vertical bar denotes an "or" relationship with the other token references.</title></tspan> &lt;planning&gt;</text>
+    <text xml:space="preserve" x="20" y="0305"> 15             <tspan>|<title>A vertical bar denotes an "or" relationship with the other token references.</title></tspan> &lt;sme-support&gt;</text>
+    <text xml:space="preserve" x="20" y="0325"> 16             <tspan>|<title>A vertical bar denotes an "or" relationship with the other token references.</title></tspan> &lt;data-rights&gt;</text>
+    <text xml:space="preserve" x="20" y="0345"> 17         }</text>
+    <text xml:space="preserve" x="20" y="0365"> 18     </text>
+    <text xml:space="preserve" x="20" y="0385"> 19         token network-access {</text>
+    <text xml:space="preserve" x="20" y="0405"> 20             <tspan>\n*<title>The "\n*" allows none, one, or more newlines before the paragraph defined immediately below.</title></tspan></text>
+    <text xml:space="preserve" x="20" y="0425"> 21             <tspan>&lt;contractor-shall&gt;<title>This construction, with a name between two angle brackets ("&lt;&gt;") is a reference to a token "&lt;contractor-shall&gt;" defined elsewhere in the grammar. The behavior, as defined under `token contractor-shall`, fills in this spot</title></tspan> grant <tspan>\s+<title>It is a feature (not a bug) that actual whitespace within a token definition does not match anything in the text being verified. Without this feature, the whitespace that allows us to discern the separate text characters as words here would also need to explicitly match what is in the matched text.
+        
+Because whitespace frequently occurs in multiples, the assumption that whitespace here will successfully match what's in the text is likely to be wrong, and so, shortsighted. Here, backslash s plus ("\s+") provides an explicit match to whitespace between the words.
+       
+The backslash-s token ("\s") by itself matches any single instance of whitespace, whether that whitespace be a simple space, a non-breaking space, a tab, a line-end (carriage-return, line-feed).
+       
+The addition of the plus sign allows it to match multiples (a run) of any combination of whitespace type characters. Such a run could be just multiple simple space, or a space before, or after, a line-end.</title></tspan> in the government <tspan>\s+<title>It is a feature (not a bug) that actual whitespace within a token definition does not match anything in the text being verified. Without this feature, the whitespace that allows us to discern the separate text characters as words here would also need to explicitly match what is in the matched text.
+        
+Because whitespace frequently occurs in multiples, the assumption that whitespace here will successfully match what's in the text is likely to be wrong, and so, shortsighted. Here, backslash s plus ("\s+") provides an explicit match to whitespace between the words.
+       
+The backslash-s token ("\s") by itself matches any single instance of whitespace, whether that whitespace be a simple space, a non-breaking space, a tab, a line-end (carriage-return, line-feed).
+       
+The addition of the plus sign allows it to match multiples (a run) of any combination of whitespace type characters. Such a run could be just multiple simple space, or a space before, or after, a line-end.</title></tspan> and <tspan>\s+<title>It is a feature (not a bug) that actual whitespace within a token definition does not match anything in the text being verified. Without this feature, the whitespace that allows us to discern the separate text characters as words here would also need to explicitly match what is in the matched text.
+        
+Because whitespace frequently occurs in multiples, the assumption that whitespace here will successfully match what's in the text is likely to be wrong, and so, shortsighted. Here, backslash s plus ("\s+") provides an explicit match to whitespace between the words.
+       
+The backslash-s token ("\s") by itself matches any single instance of whitespace, whether that whitespace be a simple space, a non-breaking space, a tab, a line-end (carriage-return, line-feed).
+       
+The addition of the plus sign allows it to match multiples (a run) of any combination of whitespace type characters. Such a run could be just multiple simple space, or a space before, or after, a line-end.</title></tspan> associated</text>
+    <text xml:space="preserve" x="20" y="0445"> 22             <tspan>\s+<title>It is a feature (not a bug) that actual whitespace within a token definition does not match anything in the text being verified. Without this feature, the whitespace that allows us to discern the separate text characters as words here would also need to explicitly match what is in the matched text.
+        
+Because whitespace frequently occurs in multiples, the assumption that whitespace here will successfully match what's in the text is likely to be wrong, and so, shortsighted. Here, backslash s plus ("\s+") provides an explicit match to whitespace between the words.
+       
+The backslash-s token ("\s") by itself matches any single instance of whitespace, whether that whitespace be a simple space, a non-breaking space, a tab, a line-end (carriage-return, line-feed).
+       
+The addition of the plus sign allows it to match multiples (a run) of any combination of whitespace type characters. Such a run could be just multiple simple space, or a space before, or after, a line-end.</title></tspan> support <tspan>\s+<title>It is a feature (not a bug) that actual whitespace within a token definition does not match anything in the text being verified. Without this feature, the whitespace that allows us to discern the separate text characters as words here would also need to explicitly match what is in the matched text.
+        
+Because whitespace frequently occurs in multiples, the assumption that whitespace here will successfully match what's in the text is likely to be wrong, and so, shortsighted. Here, backslash s plus ("\s+") provides an explicit match to whitespace between the words.
+       
+The backslash-s token ("\s") by itself matches any single instance of whitespace, whether that whitespace be a simple space, a non-breaking space, a tab, a line-end (carriage-return, line-feed).
+       
+The addition of the plus sign allows it to match multiples (a run) of any combination of whitespace type characters. Such a run could be just multiple simple space, or a space before, or after, a line-end.</title></tspan> contractors <tspan>\s+<title>It is a feature (not a bug) that actual whitespace within a token definition does not match anything in the text being verified. Without this feature, the whitespace that allows us to discern the separate text characters as words here would also need to explicitly match what is in the matched text.
+        
+Because whitespace frequently occurs in multiples, the assumption that whitespace here will successfully match what's in the text is likely to be wrong, and so, shortsighted. Here, backslash s plus ("\s+") provides an explicit match to whitespace between the words.
+       
+The backslash-s token ("\s") by itself matches any single instance of whitespace, whether that whitespace be a simple space, a non-breaking space, a tab, a line-end (carriage-return, line-feed).
+       
+The addition of the plus sign allows it to match multiples (a run) of any combination of whitespace type characters. Such a run could be just multiple simple space, or a space before, or after, a line-end.</title></tspan> access <tspan>\s+<title>It is a feature (not a bug) that actual whitespace within a token definition does not match anything in the text being verified. Without this feature, the whitespace that allows us to discern the separate text characters as words here would also need to explicitly match what is in the matched text.
+        
+Because whitespace frequently occurs in multiples, the assumption that whitespace here will successfully match what's in the text is likely to be wrong, and so, shortsighted. Here, backslash s plus ("\s+") provides an explicit match to whitespace between the words.
+       
+The backslash-s token ("\s") by itself matches any single instance of whitespace, whether that whitespace be a simple space, a non-breaking space, a tab, a line-end (carriage-return, line-feed).
+       
+The addition of the plus sign allows it to match multiples (a run) of any combination of whitespace type characters. Such a run could be just multiple simple space, or a space before, or after, a line-end.</title></tspan> to <tspan>\s+<title>It is a feature (not a bug) that actual whitespace within a token definition does not match anything in the text being verified. Without this feature, the whitespace that allows us to discern the separate text characters as words here would also need to explicitly match what is in the matched text.
+        
+Because whitespace frequently occurs in multiples, the assumption that whitespace here will successfully match what's in the text is likely to be wrong, and so, shortsighted. Here, backslash s plus ("\s+") provides an explicit match to whitespace between the words.
+       
+The backslash-s token ("\s") by itself matches any single instance of whitespace, whether that whitespace be a simple space, a non-breaking space, a tab, a line-end (carriage-return, line-feed).
+       
+The addition of the plus sign allows it to match multiples (a run) of any combination of whitespace type characters. Such a run could be just multiple simple space, or a space before, or after, a line-end.</title></tspan> networks <tspan>','<title>A comma (",") is not an explicit matching character in a Raku grammar, so here, a comma could be quoted (" ',' ") or escaped with a backslash ("\,") to allow it to explicitly match a comma in the matched text. In this case, the comma is quoted:
+
+     ','</title></tspan> \s+ test</text>
+    <text xml:space="preserve" x="20" y="0465"> 23             \s+ software <tspan>','<title>A comma (",") is not an explicit matching character in a Raku grammar, so here, a comma could be quoted (" ',' ") or escaped with a backslash ("\,") to allow it to explicitly match a comma in the matched text. In this case, the comma is quoted:
+
+     ','</title></tspan> \s+ simulation \s+ tools <tspan>','<title>A comma (",") is not an explicit matching character in a Raku grammar, so here, a comma could be quoted (" ',' ") or escaped with a backslash ("\,") to allow it to explicitly match a comma in the matched text. In this case, the comma is quoted:
+
+     ','</title></tspan> <tspan>\s+<title>It is a feature (not a bug) that actual whitespace within a token definition does not match anything in the text being verified. Without this feature, the whitespace that allows us to discern the separate text characters as words here would also need to explicitly match what is in the matched text.
+        
+Because whitespace frequently occurs in multiples, the assumption that whitespace here will successfully match what's in the text is likely to be wrong, and so, shortsighted. Here, backslash s plus ("\s+") provides an explicit match to whitespace between the words.
+       
+The backslash-s token ("\s") by itself matches any single instance of whitespace, whether that whitespace be a simple space, a non-breaking space, a tab, a line-end (carriage-return, line-feed).
+       
+The addition of the plus sign allows it to match multiples (a run) of any combination of whitespace type characters. Such a run could be just multiple simple space, or a space before, or after, a line-end.</title></tspan> and <tspan>\s+<title>It is a feature (not a bug) that actual whitespace within a token definition does not match anything in the text being verified. Without this feature, the whitespace that allows us to discern the separate text characters as words here would also need to explicitly match what is in the matched text.
+        
+Because whitespace frequently occurs in multiples, the assumption that whitespace here will successfully match what's in the text is likely to be wrong, and so, shortsighted. Here, backslash s plus ("\s+") provides an explicit match to whitespace between the words.
+       
+The backslash-s token ("\s") by itself matches any single instance of whitespace, whether that whitespace be a simple space, a non-breaking space, a tab, a line-end (carriage-return, line-feed).
+       
+The addition of the plus sign allows it to match multiples (a run) of any combination of whitespace type characters. Such a run could be just multiple simple space, or a space before, or after, a line-end.</title></tspan></text>
+    <text xml:space="preserve" x="20" y="0485"> 24             engineering <tspan>\s+<title>It is a feature (not a bug) that actual whitespace within a token definition does not match anything in the text being verified. Without this feature, the whitespace that allows us to discern the separate text characters as words here would also need to explicitly match what is in the matched text.
+        
+Because whitespace frequently occurs in multiples, the assumption that whitespace here will successfully match what's in the text is likely to be wrong, and so, shortsighted. Here, backslash s plus ("\s+") provides an explicit match to whitespace between the words.
+       
+The backslash-s token ("\s") by itself matches any single instance of whitespace, whether that whitespace be a simple space, a non-breaking space, a tab, a line-end (carriage-return, line-feed).
+       
+The addition of the plus sign allows it to match multiples (a run) of any combination of whitespace type characters. Such a run could be just multiple simple space, or a space before, or after, a line-end.</title></tspan> models <tspan>\s+<title>It is a feature (not a bug) that actual whitespace within a token definition does not match anything in the text being verified. Without this feature, the whitespace that allows us to discern the separate text characters as words here would also need to explicitly match what is in the matched text.
+        
+Because whitespace frequently occurs in multiples, the assumption that whitespace here will successfully match what's in the text is likely to be wrong, and so, shortsighted. Here, backslash s plus ("\s+") provides an explicit match to whitespace between the words.
+       
+The backslash-s token ("\s") by itself matches any single instance of whitespace, whether that whitespace be a simple space, a non-breaking space, a tab, a line-end (carriage-return, line-feed).
+       
+The addition of the plus sign allows it to match multiples (a run) of any combination of whitespace type characters. Such a run could be just multiple simple space, or a space before, or after, a line-end.</title></tspan> utilized <tspan>\s+<title>It is a feature (not a bug) that actual whitespace within a token definition does not match anything in the text being verified. Without this feature, the whitespace that allows us to discern the separate text characters as words here would also need to explicitly match what is in the matched text.
+        
+Because whitespace frequently occurs in multiples, the assumption that whitespace here will successfully match what's in the text is likely to be wrong, and so, shortsighted. Here, backslash s plus ("\s+") provides an explicit match to whitespace between the words.
+       
+The backslash-s token ("\s") by itself matches any single instance of whitespace, whether that whitespace be a simple space, a non-breaking space, a tab, a line-end (carriage-return, line-feed).
+       
+The addition of the plus sign allows it to match multiples (a run) of any combination of whitespace type characters. Such a run could be just multiple simple space, or a space before, or after, a line-end.</title></tspan> in <tspan>\s+<title>It is a feature (not a bug) that actual whitespace within a token definition does not match anything in the text being verified. Without this feature, the whitespace that allows us to discern the separate text characters as words here would also need to explicitly match what is in the matched text.
+        
+Because whitespace frequently occurs in multiples, the assumption that whitespace here will successfully match what's in the text is likely to be wrong, and so, shortsighted. Here, backslash s plus ("\s+") provides an explicit match to whitespace between the words.
+       
+The backslash-s token ("\s") by itself matches any single instance of whitespace, whether that whitespace be a simple space, a non-breaking space, a tab, a line-end (carriage-return, line-feed).
+       
+The addition of the plus sign allows it to match multiples (a run) of any combination of whitespace type characters. Such a run could be just multiple simple space, or a space before, or after, a line-end.</title></tspan> the <tspan>\s+<title>It is a feature (not a bug) that actual whitespace within a token definition does not match anything in the text being verified. Without this feature, the whitespace that allows us to discern the separate text characters as words here would also need to explicitly match what is in the matched text.
+        
+Because whitespace frequently occurs in multiples, the assumption that whitespace here will successfully match what's in the text is likely to be wrong, and so, shortsighted. Here, backslash s plus ("\s+") provides an explicit match to whitespace between the words.
+       
+The backslash-s token ("\s") by itself matches any single instance of whitespace, whether that whitespace be a simple space, a non-breaking space, a tab, a line-end (carriage-return, line-feed).
+       
+The addition of the plus sign allows it to match multiples (a run) of any combination of whitespace type characters. Such a run could be just multiple simple space, or a space before, or after, a line-end.</title></tspan> test <tspan>\s+<title>It is a feature (not a bug) that actual whitespace within a token definition does not match anything in the text being verified. Without this feature, the whitespace that allows us to discern the separate text characters as words here would also need to explicitly match what is in the matched text.
+        
+Because whitespace frequently occurs in multiples, the assumption that whitespace here will successfully match what's in the text is likely to be wrong, and so, shortsighted. Here, backslash s plus ("\s+") provides an explicit match to whitespace between the words.
+       
+The backslash-s token ("\s") by itself matches any single instance of whitespace, whether that whitespace be a simple space, a non-breaking space, a tab, a line-end (carriage-return, line-feed).
+       
+The addition of the plus sign allows it to match multiples (a run) of any combination of whitespace type characters. Such a run could be just multiple simple space, or a space before, or after, a line-end.</title></tspan> program</text>
+    <text xml:space="preserve" x="20" y="0505"> 25             <tspan>\s+<title>It is a feature (not a bug) that actual whitespace within a token definition does not match anything in the text being verified. Without this feature, the whitespace that allows us to discern the separate text characters as words here would also need to explicitly match what is in the matched text.
+        
+Because whitespace frequently occurs in multiples, the assumption that whitespace here will successfully match what's in the text is likely to be wrong, and so, shortsighted. Here, backslash s plus ("\s+") provides an explicit match to whitespace between the words.
+       
+The backslash-s token ("\s") by itself matches any single instance of whitespace, whether that whitespace be a simple space, a non-breaking space, a tab, a line-end (carriage-return, line-feed).
+       
+The addition of the plus sign allows it to match multiples (a run) of any combination of whitespace type characters. Such a run could be just multiple simple space, or a space before, or after, a line-end.</title></tspan> upon <tspan>\s+<title>It is a feature (not a bug) that actual whitespace within a token definition does not match anything in the text being verified. Without this feature, the whitespace that allows us to discern the separate text characters as words here would also need to explicitly match what is in the matched text.
+        
+Because whitespace frequently occurs in multiples, the assumption that whitespace here will successfully match what's in the text is likely to be wrong, and so, shortsighted. Here, backslash s plus ("\s+") provides an explicit match to whitespace between the words.
+       
+The backslash-s token ("\s") by itself matches any single instance of whitespace, whether that whitespace be a simple space, a non-breaking space, a tab, a line-end (carriage-return, line-feed).
+       
+The addition of the plus sign allows it to match multiples (a run) of any combination of whitespace type characters. Such a run could be just multiple simple space, or a space before, or after, a line-end.</title></tspan> contract <tspan>\s+<title>It is a feature (not a bug) that actual whitespace within a token definition does not match anything in the text being verified. Without this feature, the whitespace that allows us to discern the separate text characters as words here would also need to explicitly match what is in the matched text.
+        
+Because whitespace frequently occurs in multiples, the assumption that whitespace here will successfully match what's in the text is likely to be wrong, and so, shortsighted. Here, backslash s plus ("\s+") provides an explicit match to whitespace between the words.
+       
+The backslash-s token ("\s") by itself matches any single instance of whitespace, whether that whitespace be a simple space, a non-breaking space, a tab, a line-end (carriage-return, line-feed).
+       
+The addition of the plus sign allows it to match multiples (a run) of any combination of whitespace type characters. Such a run could be just multiple simple space, or a space before, or after, a line-end.</title></tspan> initiation <tspan>\s+<title>It is a feature (not a bug) that actual whitespace within a token definition does not match anything in the text being verified. Without this feature, the whitespace that allows us to discern the separate text characters as words here would also need to explicitly match what is in the matched text.
+        
+Because whitespace frequently occurs in multiples, the assumption that whitespace here will successfully match what's in the text is likely to be wrong, and so, shortsighted. Here, backslash s plus ("\s+") provides an explicit match to whitespace between the words.
+       
+The backslash-s token ("\s") by itself matches any single instance of whitespace, whether that whitespace be a simple space, a non-breaking space, a tab, a line-end (carriage-return, line-feed).
+       
+The addition of the plus sign allows it to match multiples (a run) of any combination of whitespace type characters. Such a run could be just multiple simple space, or a space before, or after, a line-end.</title></tspan> and <tspan>\s+<title>It is a feature (not a bug) that actual whitespace within a token definition does not match anything in the text being verified. Without this feature, the whitespace that allows us to discern the separate text characters as words here would also need to explicitly match what is in the matched text.
+        
+Because whitespace frequently occurs in multiples, the assumption that whitespace here will successfully match what's in the text is likely to be wrong, and so, shortsighted. Here, backslash s plus ("\s+") provides an explicit match to whitespace between the words.
+       
+The backslash-s token ("\s") by itself matches any single instance of whitespace, whether that whitespace be a simple space, a non-breaking space, a tab, a line-end (carriage-return, line-feed).
+       
+The addition of the plus sign allows it to match multiples (a run) of any combination of whitespace type characters. Such a run could be just multiple simple space, or a space before, or after, a line-end.</title></tspan> throughout <tspan>\s+<title>It is a feature (not a bug) that actual whitespace within a token definition does not match anything in the text being verified. Without this feature, the whitespace that allows us to discern the separate text characters as words here would also need to explicitly match what is in the matched text.
+        
+Because whitespace frequently occurs in multiples, the assumption that whitespace here will successfully match what's in the text is likely to be wrong, and so, shortsighted. Here, backslash s plus ("\s+") provides an explicit match to whitespace between the words.
+       
+The backslash-s token ("\s") by itself matches any single instance of whitespace, whether that whitespace be a simple space, a non-breaking space, a tab, a line-end (carriage-return, line-feed).
+       
+The addition of the plus sign allows it to match multiples (a run) of any combination of whitespace type characters. Such a run could be just multiple simple space, or a space before, or after, a line-end.</title></tspan> the</text>
+    <text xml:space="preserve" x="20" y="0525"> 26             <tspan>\s+<title>It is a feature (not a bug) that actual whitespace within a token definition does not match anything in the text being verified. Without this feature, the whitespace that allows us to discern the separate text characters as words here would also need to explicitly match what is in the matched text.
+        
+Because whitespace frequently occurs in multiples, the assumption that whitespace here will successfully match what's in the text is likely to be wrong, and so, shortsighted. Here, backslash s plus ("\s+") provides an explicit match to whitespace between the words.
+       
+The backslash-s token ("\s") by itself matches any single instance of whitespace, whether that whitespace be a simple space, a non-breaking space, a tab, a line-end (carriage-return, line-feed).
+       
+The addition of the plus sign allows it to match multiples (a run) of any combination of whitespace type characters. Such a run could be just multiple simple space, or a space before, or after, a line-end.</title></tspan> system <tspan>\s+<title>It is a feature (not a bug) that actual whitespace within a token definition does not match anything in the text being verified. Without this feature, the whitespace that allows us to discern the separate text characters as words here would also need to explicitly match what is in the matched text.
+        
+Because whitespace frequently occurs in multiples, the assumption that whitespace here will successfully match what's in the text is likely to be wrong, and so, shortsighted. Here, backslash s plus ("\s+") provides an explicit match to whitespace between the words.
+       
+The backslash-s token ("\s") by itself matches any single instance of whitespace, whether that whitespace be a simple space, a non-breaking space, a tab, a line-end (carriage-return, line-feed).
+       
+The addition of the plus sign allows it to match multiples (a run) of any combination of whitespace type characters. Such a run could be just multiple simple space, or a space before, or after, a line-end.</title></tspan> lifecycle <tspan>\.<title>A period (",") is not an explicit matching character in a Raku grammar. In fact, an unescaped period is a wildcard, meaning "any character". That is not what we want here. Instead, we want to be sure that the contractual phrase ends is an actual period. So, if you really need to match to a period, it could be quoted (" '.' ") or escaped with a backslash ("\.") to allow it to explicitly match a period in the matched text. In this case, the period is escaped with a backslash:
+
+     \.</title></tspan></text>
+    <text xml:space="preserve" x="20" y="0545"> 27     </text>
+    <text xml:space="preserve" x="20" y="0565"> 28             <tspan>{<title>An opening curly brace ("{") inside a token opens a block of arbitary code</title></tspan><tspan>say<title>The keyword "say" says to print to screen (stdout) whatever follows.</title></tspan> <tspan>'「'<title>I've used the bracket character that Raku uses to bracket match output. It's called "left-corner" ("「"), and is single quoted here to make it a string. Unfortunately, in windows terminal sessions, it appears as the character string: "πÇî". Despite the character mangling, I use it to stay in synch with what Raku uses.</title></tspan> <tspan>~<title>A single tilde, or squiggle, concatenates strings with other output.</title></tspan> <tspan>$¢<title>Dollar cent ("$¢") is a pre-defined variable.
+        
+In the Perl family of languages (Perl 3-5, PHP, and Perl6/Raku) a scalar variable (number or text) is nearly always prefixed with a dollar sign ("$"). 
+        
+Pre-defined variables are variables that are available simply by virtue of code context without declaration by the coder. These often have, as the identifier or variable name, the part AFTER the dollar sign ("$"), as a, quite possibly arcane, punctuation mark.
+
+This predefined variable, dollar cent ("$¢"), in the context of a grammar, basically contains the whole string matched by this token.</title></tspan> <tspan>~<title>A single tilde, or squiggle, concatenates strings with other output.</title></tspan> <tspan>'」'<title>This, known as right corner ("」") is the completion of what was started with the left corner ("「") bracket.</title></tspan><tspan>;<title>Statements in Raku code are delimited by a single semicolon (";").
+
+This is different than other languages that use a semicolon as a statement terminator: C/C++, Java, JavaScript.
+
+Here, because it's a delimiter, appearing between two statements, and there is no second statement, I could leave the semicolon (";") out. However, it's my habit to include it as I might eventually add another statement, and just as good code hygeine, especially when coding across several languages.</title></tspan><tspan>}<title>A closing curly brace ("}") ends the block of arbitrary code started by the opening curly bracket.</title></tspan></text>
+    <text xml:space="preserve" x="20" y="0585"> 29         }</text>
+    <text xml:space="preserve" x="20" y="0605"> 30      </text>
+    <text xml:space="preserve" x="20" y="0625"> 31         token planning {</text>
+    <text xml:space="preserve" x="20" y="0645"> 32             <tspan>\n*<title>The "\n*" allows none, one, or more newlines before the paragraph defined immediately below.</title></tspan></text>
+    <text xml:space="preserve" x="20" y="0665"> 33             &lt;contractor-shall&gt; assemble \, \s+ integrate \, \s+ and \s+ test</text>
+    <text xml:space="preserve" x="20" y="0685"> 34             \s+ software \s+ &lt;binom-and&gt; \s+ hardware \, \s+ prior \s+ to \s+ </text>
+    <text xml:space="preserve" x="20" y="0705"> 35             installation \.   </text>
+    <text xml:space="preserve" x="20" y="0725"> 36      </text>
+    <text xml:space="preserve" x="20" y="0745"> 37             <tspan>#<title>Here, and everywhere else it is used, a hashmark ("#") indicates a comment. A comment can be a literal comment, or it could b a line of code that you don't need to work. Everything to the right of the hash mark is ignored by the Raku language.</title></tspan><tspan>{say '「' ~ $¢ ~ '」';}<title>The part after the comment is the same as the code explained in detail on line 28 of this code sample. Mouse over the text on that line for a series of tooltips explaining the workings of this, and other similar lines.</title></tspan></text>
+    <text xml:space="preserve" x="20" y="0765"> 38         }</text>
+    <text xml:space="preserve" x="20" y="0785"> 39     </text>
+    <text xml:space="preserve" x="20" y="0805"> 40         token sme-support {</text>
+    <text xml:space="preserve" x="20" y="0825"> 41             <tspan>\n*<title>The "\n*" allows none, one, or more newlines before the paragraph defined immediately below.</title></tspan></text>
+    <text xml:space="preserve" x="20" y="0845"> 42             &lt;contractor-shall&gt; provide \s+ <tspan>:i<title>This colon i (":i") adverb toggles off case-sensitivity, so that what follows is matched by either upper or lower case letters, as long as they are the specified letters</title></tspan> <tspan>SME<title>This "SME" will, because case-sensitivity is turned off, will match "SME", "sme", "Sme""sME", and any other combination of upper and lower case.</title></tspan> <tspan>:!i<title>This colon bang i (":!i") is a negation of the previously imposed case-insensitivity. In other words, returning the subsequent characters to matching only when the case is correct.</title></tspan> \s+ support \s+ to\s+ all \s+</text>
+    <text xml:space="preserve" x="20" y="0865"> 43             Joint \s+ Reliability \s+ and \s+ Maintainability \s+ Evaluation \s+</text>
+    <text xml:space="preserve" x="20" y="0885"> 44             Team \s+ \(JRMET\) \s+ activities \, \s+ as \s+ requested \s+ by \s+</text>
+    <text xml:space="preserve" x="20" y="0905"> 45             the \s+ government \.</text>
+    <text xml:space="preserve" x="20" y="0925"> 46      </text>
+    <text xml:space="preserve" x="20" y="0945"> 47             <tspan>#<title>Here, and everywhere else it is used, a hashmark ("#") indicates a comment. A comment can be a literal comment, or it could b a line of code that you don't need to work. Everything to the right of the hash mark is ignored by the Raku language.</title></tspan><tspan>{say '「' ~ $¢ ~ '」';}<title>The part after the comment is the same as the code explained in detail on line 28 of this code sample. Mouse over the text on that line for a series of tooltips explaining the workings of this, and other similar lines.</title></text>
+    <text xml:space="preserve" x="20" y="0965"> 48         }</text>
+    <text xml:space="preserve" x="20" y="0985"> 49     </text>
+    <text xml:space="preserve" x="20" y="1005"> 50         token data-rights {</text>
+    <text xml:space="preserve" x="20" y="1025"> 51             <tspan>\n*<title>The "\n*" allows none, one, or more newlines before the paragraph defined immediately below.</title></tspan></text>
+    <text xml:space="preserve" x="20" y="1045"> 52             &lt;contractor-shall&gt; employ \s+ &lt;m-and-s&gt; \s+ capabilities \s+ for \s+</text>
+    <text xml:space="preserve" x="20" y="1065"> 53             the \s+ development \, \s+ test \, \s+ verification \, \s+ &lt;binom-and&gt;</text>
+    <text xml:space="preserve" x="20" y="1085"> 54             \s+ validation \s+ of \s+ the \s+ item \s+ under \s+ test \s+ and \s+</text>
+    <text xml:space="preserve" x="20" y="1105"> 55             provide \s+ <tspan>[<title>This opening square bracket ("[") introduces a non-capturing group. A group is necessary to contain the two alternatives, ("unlimited" and "government"). A capturing group (bounded by parentheses ("()") would be appropriate if we needed to preserve which alternative was chosen, perhaps to use it in a later term that must agree with what is chosen here. But, we don't have that requirement, so, a non-capturing grouping is all that is necessary</title></tspan><tspan>unlimited<title>"unlimited" is one of the alternatives</title></tspan><tspan>|<title>A vertical bar or "pipe" ("|") indicates an alternative or OR relationship between
+        the terms on either side of it.</title></tspan><tspan>government<title>"government" is another of the alternatives, and the last of them</title></tspan><tspan>]<title>The non-capturing closing square bracket completes the list of alternatives</title></tspan> \s+ purpose \s+ rights \s+ for \s+</text>
+    <text xml:space="preserve" x="20" y="1125"> 56             all \s+ &lt;m-and-s&gt; \s+ capabilities \s+ developed \s+ for \s+ this</text>
+    <text xml:space="preserve" x="20" y="1145"> 57             \s+ purpose \.</text>
+    <text xml:space="preserve" x="20" y="1165"> 58     </text>
+    <text xml:space="preserve" x="20" y="1185"> 59             <tspan>#<title>Here, and everywhere else it is used, a hashmark ("#") indicates a comment. A comment can be a literal comment, saying someting about the code, or it could b a line of code that you don't need/want to work. Everything to the right of the hash mark is ignored by the Raku language.</title></tspan><tspan>{say '「' ~ $¢ ~ '」';}<title>The part after the comment is the same as the code explained in detail on line 28 of this code sample. Mouse over the text on that line for a series of tooltips explaining the workings of this, and other similar lines.</title></text>
+    <text xml:space="preserve" x="20" y="1205"> 60         }</text>
+    <text xml:space="preserve" x="20" y="1225"> 61     </text>
+    <text xml:space="preserve" x="20" y="1245"> 62         token contractor-shall {</text>
+    <text xml:space="preserve" x="20" y="1265"> 63             The \s+ contractor \s+ shall \s+</text>
+    <text xml:space="preserve" x="20" y="1285"> 64         }    </text>
+    <text xml:space="preserve" x="20" y="1305"> 65     </text>
+    <text xml:space="preserve" x="20" y="1325"> 66         token binom-and {</text>
+    <text xml:space="preserve" x="20" y="1345"> 67             <tspan>|<title>A vertical bar denotes an "or" relationship with the other token references.</title></tspan><tspan>and<title>The string of American English characters "and" are a literal match for the same string in context where this token is placed. No quoting or escaping of this string is necessary, and, because of the OR'ing with the other term, an ampersand ("&"), that ampersand ("&") is an alternative to this spelled out string. </text>
+    <text xml:space="preserve" x="20" y="1365"> 68             <tspan>|<title>A vertical bar denotes an "or" relationship with the other token references.</title></tspan>'&' </text>
+    <text xml:space="preserve" x="20" y="1385"> 69         }</text>
+    <text xml:space="preserve" x="20" y="1405"> 70     </text>
+    <text xml:space="preserve" x="20" y="1425"> 71         token m-and-s {</text>
+    <!--<text xml:space="preserve" x="20" y="1445"> 72             :i M[od[eling]?]? \s* ['&'|and] \s* S[im[ulation]?]? :!i [\s '(M&S)']?</text> -->
+    <text xml:space="preserve" x="20" y="1445"> 72             <tspan>:i<title>This colon i (":i") adverb toggles off case-sensitivity, so that what follows is matched by either upper or lower case letters, as long as they are the specified letters</title></tspan> <tspan>M<title>This "M" starts the actual match. Remember that case sensitivity is turned off by the prior colon i, so the upper-case M will match m, or M, no matter the case. This character is not bracketed by any grouping or quantifier, because it must be present in any variation of language that we're checking for.</title></tspan><tspan>[od<title>A square bracket starts the optional portion of the required phrase. The opening square bracket ("["), as opposed to an opening paren ("(") indicates a choice NOT to retain the match for later reference. The outermost closing square bracket for this is followed by a question-mark quantifier. The purpose of surrounding this part by bracketing is to allow the quantifier that follows the closing bracket to work over the surrounded text.</title></tspan><tspan>[eling<title>Within the outer bracket, a new bracket opens. This one also indicates text to be subject to a quantifier. And again, the quantifier is a question mark.</title></tspan><tspan>]?<title>This is the closing inner bracket, followed by a question mark. The question mark indicates that the prior bracketed part is optional. This part will match, whether or not the bracketed text is present. The fact that this part is nested inside a similar outer optional string indicates that outer string must be accounted for before this one can be tested.</title></tspan><tspan>]?<title>This closing square bracket is for the outermost string, and is, like the inner string, followed by a question-mark quantifier that indicates optionality for the preceding bracketed text.</title></tspan><tspan> <title>This space is only to foster readability, and has no effect on matching.</title></tspan><tspan>\s<title>This backslash s ("\s") is a character class for any whitespace: space, tab, or linebreak. Without a quantifier, this would be a single instance of whitespace, but this one is followed by a quantifier</title></tspan><tspan>*<title>The star or asterisk quantifier indicates either none, one, or some of the foregoing piece.</title></tspan> <title>This space is only to foster readability, and has no effect on matching.</title></tspan><tspan>[<title>This square bracket opens a group that contains alternatives ampersand ("&") and written out "and". The grouping will match either of these two possibilities.</title></tspan><tspan>'&'<title>The ampersand ("&") is the first of choices in the alternation. Ampersand ("&"), by itself, does not match an actual ampersand, so must be quoted or escaped to do so. Here it is surrounded by single quotes ("''").</title></tspan><tspan>|<title>The vertical bar, or pipe symbol ("|") delimits tokens for alternation, so, one or the other of the strings on either side of it must match.</title></tspan><tspan>and<title>The written-out word "and" is the second of the two choices under this alternation.</title></tspan><tspan>]<title>This square bracket closes this alternation group</title></tspan> <title>This space is only to foster readability, and has no effect on matching.</title></tspan><tspan>\s<title>This backslash s ("\s") is a character class for any whitespace: space, tab, or linebreak. Without a quantifier, this would be a single instance of whitespace, but this one is followed by a quantifier</title></tspan><tspan>*<title>The star or asterisk quantifier indicates either none, one, or some of the foregoing token.</title></tspan> <title>This space is only to foster readability, and has no effect on matching.</title></tspan><tspan>S[im[ulation]?]?<title>Similar to "M[od[eling]?]?" this spells out the required initial letter, and the two optional extensions to it.</title></tspan> <title>This space is only to foster readability, and has no effect on matching.</title></tspan><tspan>:!i<title>This adverb, colon bang i (":!i") is similar to the opening adverb, but uses the exclamation point ("!") as the negation of case-insensitivity. In other words, it restores case-sensitivity for the rest of the match.</title></tspan><tspan> <title>This space is only to foster readability, and has no effect on matching.</title></tspan><tspan>[<title>This final opening square bracket opens a grouping to match the presence (or non-presence) of the "modeling and simulation" acronym in parentheses.</title></tspan><tspan>\s<title>The backslash-s ("\s") tests for the single space that should separate the parenthesized acronym from the preceding term.</title></tspan> <title>This space is only to foster readability, and has no effect on matching.</title></tspan><tspan>'(M&S)'<title>The acronym contains an ampersand and is in parentheses. While M will directly match and S will too, the ampersand and parentheses must be quoted or escaped. In this case, I just quote, with single quotes ("''"), the whole string.</title></tspan><tspan>]<title>The closing square bracket seals up the grouping, so that a quantifier can act upon it</title></tspan><tspan>?<title>The question mark ("?") quantifies the foregoing square-bracketed group to be one, or none.</title></tspan></text>
+    <text xml:space="preserve" x="20" y="1465"> 73         }</text>
+    <text xml:space="preserve" x="20" y="1485"> 74     }</text>
+    <text xml:space="preserve" x="20" y="1505"> 75     </text>
+    <text xml:space="preserve" x="20" y="1525"> 76     sub MAIN($file-name) {</text>
+    <text xml:space="preserve" x="20" y="1545"> 77      </text>
+    <text xml:space="preserve" x="20" y="1565"> 78         # Slurp the file content</text>
+    <text xml:space="preserve" x="20" y="1585"> 79         my $file-content = try $file-name.IO.slurp;</text>
+    <text xml:space="preserve" x="20" y="1605"> 80         if $! {</text>
+    <text xml:space="preserve" x="20" y="1625"> 81             die "Error reading file '$file-name': $!";</text>
+    <text xml:space="preserve" x="20" y="1645"> 82         }</text>
+    <text xml:space="preserve" x="20" y="1665"> 83          </text>
+    <text xml:space="preserve" x="20" y="1685"> 84         # Validate the format of the file content against the grammar</text>
+    <text xml:space="preserve" x="20" y="1705"> 85         my $M = OTTI.parse($file-content);</text>
+    <text xml:space="preserve" x="20" y="1725"> 86          </text>
+    <text xml:space="preserve" x="20" y="1745"> 87         if $M {</text>
+    <text xml:space="preserve" x="20" y="1765"> 88             say "The contract language is valid.";</text>
+    <text xml:space="preserve" x="20" y="1785"> 89         } else {</text>
+    <text xml:space="preserve" x="20" y="1805"> 90             say "The contract language is invalid.";</text>
+    <text xml:space="preserve" x="20" y="1825"> 91         }</text>
+    <text xml:space="preserve" x="20" y="1845"> 92     }    </text>
+  </g>                                              
+                                                    
+                                                    
+</svg>                                              
+
+</body>
+</html>
+

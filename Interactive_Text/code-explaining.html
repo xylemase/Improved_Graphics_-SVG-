@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Code Explanation via SVG</title>
+</head>
+<body>
+
+<svg width="900" height="2000"
+     viewBox="0 0 900 2000"
+     xmlns="http://www.w3.org/2000/svg">
+
+  <style>
+    /* Hover blocks are initially transparent */
+    .hover-block {
+      fill: transparent;
+      transition: fill 0.2s;
+    }
+    /* On hover, slightly gray the region */
+    .hover-block:hover {
+      fill: #e0e0e0;
+    }
+    text {
+      font-family: monospace;
+      font-size: 14px;
+    }
+  </style>
+
+  <!-- 
+    1) Top-level group representing the entire function definition 
+       - The rectangle extends ~570px to the right (x=5, width=570)
+       - Enough to show an obvious region to the right of the text
+  -->
+
+  <!-- 
+    2) Nested group highlighting the 'if' statement 
+       - This rectangle is slightly shorter in height (covers y=35..85)
+       - Extends similarly far to the right (width=560 instead of 570)
+  -->
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="35"
+          width="560" height="50">
+      <title>If condition: checks if “arg” is greater than 0</title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+ <g id="alternatives under subpart">
+    <rect class="hover-block"
+          x="5" y="390"
+          width="960" height="100">
+      <title>The vertical bar symbol ("|") preceding each token marks them as
+alternatives within "sub-part". The angle brackets ("&lt;&gt;") delimiting each
+token name mark each as pre-defined.
+
+In this case, each is defined within this grammar, but the possibility of
+globally pre-defined built in tokens exists.
+
+Common Raku predefined built-in tokens are:
+&lt;.ws&gt; – Whitespace
+&lt;.alpha&gt; – Alphabetic
+&lt;.alnum&gt; – Alphanumeric
+&lt;.digit&gt; – Digits
+&lt;.xdigit&gt; – Hex Digits
+&lt;.lower&gt; – Lowercase letters
+&lt;.upper&gt; – Uppercase letters
+&lt;.word&gt; – “Word” characters
+&lt;.punct&gt; – Punctuation
+&lt;.print&gt; – Printable characters
+
+(The leading dot inside the angle brackets means that the expression is non-
+capturing. The character(s) it consumes are NOT part of the parse tree.)
+
+Astute learners may question whether the pattern for any one of the defined
+regexes could be used repeatedly, without including the others. This is indeed
+a possibility, as well as a negative pattern that we want to catch. Detecting
+such a negative pattern can be done with Raku grammar actions, or just actions.
+
+The explanation of actions is currently out of scope of this explanation, but
+we will add it soon.  
+
+  <g id="our flashcard deck">
+    <rect class="hover-block"
+          x="5" y="30"
+          width="700" height="20">
+      <title>This line set up a </title>
+    </rect>
+ </title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+ <g id="calc-violence-named-pattern">
+    <rect class="hover-block"
+          x="5" y="390"
+          width="860" height="20">
+      <title>"&lt;calc-violence&gt;" represents the token expanded below.</title>
+    </rect>
+    <rect class="hover-block"
+          x="5" y="525"
+          width="860" height="20">
+      <title>"calc-violence" defines the token referenced above.</title>
+    </rect>
+ extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+
+    <!-- Code text lines -->
+
+    <text xml:space="preserve" x="20" y="0025">unit package ForceProtection;</text>
+    <text xml:space="preserve" x="20" y="0045"># This array holds 3 records (flashcards).</text>
+    <text xml:space="preserve" x="20" y="0065">our @flashcard-deck = (</text>
+    <text xml:space="preserve" x="20" y="0085">    {</text>
+    <text xml:space="preserve" x="20" y="0105">        prompt => "Define terrorism",</text>
+    <text xml:space="preserve" x="20" y="0125">        responses => [</text>
+    <text xml:space="preserve" x="20" y="0145">            q:to/END/,</text>
+    <text xml:space="preserve" x="20" y="0165">Terrorism is the calculated use of violence to cause fear, and is intended to</text>
+    <text xml:space="preserve" x="20" y="0185">coerce or intimidate governments, or societies in pursuit of goals that are</text>
+    <text xml:space="preserve" x="20" y="0205">generally political, religious, or ideological.</text>
+    <text xml:space="preserve" x="20" y="0225">END</text>
+    <text xml:space="preserve" x="20" y="0245">        ],</text>
+    <text xml:space="preserve" x="20" y="0265">        'confirming raku matches' => [  # any array of subs or grammars can go here</text>
+    <text xml:space="preserve" x="20" y="0285">            sub ($response) {</text>
+    <text xml:space="preserve" x="20" y="0305">                grammar RepairTaskGrammar {</text>
+    <text xml:space="preserve" x="20" y="0325">                    token TOP {</text>
+    <text xml:space="preserve" x="20" y="0345">                        ^ &lt;sub-part&gt;+ $</text>
+    <text xml:space="preserve" x="20" y="0365">                    }</text>
+    <text xml:space="preserve" x="20" y="0385">                    token sub-part {</text>
+    <text xml:space="preserve" x="20" y="0405">                       | &lt;calc-violence&gt;</text>
+    <text xml:space="preserve" x="20" y="0425">                       | &lt;fear-or-terror&gt;</text>
+    <text xml:space="preserve" x="20" y="0445">                       | &lt;coerce-or-intimidate&gt;</text>
+    <text xml:space="preserve" x="20" y="0465">                       | &lt;governments-or-societies&gt;</text>
+    <text xml:space="preserve" x="20" y="0485">                       | &lt;political-religious-ideological&gt;</text>
+    <text xml:space="preserve" x="20" y="0505">                    }</text>
+    <text xml:space="preserve" x="20" y="0525">                    token calc-violence {</text>
+    <text xml:space="preserve" x="20" y="0545">                        &lt;opt-words&gt; calculated \s+ use \s+ of \s+ violence </text>
+    <text xml:space="preserve" x="20" y="0565">                        &lt;opt-words&gt;</text>
+    <text xml:space="preserve" x="20" y="0585">                    }</text>
+    <text xml:space="preserve" x="20" y="0605">                    token fear-or-terror {</text>
+    <text xml:space="preserve" x="20" y="0625">                        &lt;opt-words&gt; [ fear | terror ] <opt-words></text>
+    <text xml:space="preserve" x="20" y="0645">                    }</text>
+    <text xml:space="preserve" x="20" y="0665">                    token coerce-or-intimidate {</text>
+    <text xml:space="preserve" x="20" y="0685">                        &lt;opt-words&gt; [intended\s+to | intention\s+of ] </text>
+    <text xml:space="preserve" x="20" y="0705">                        &lt;opt-words&gt; [ coerc [e | ing | ion]] \s+ or \s+ </text>
+    <text xml:space="preserve" x="20" y="0725">                        [ intimidat [ e| ing | ion]] &lt;opt-words&gt;</text>
+    <text xml:space="preserve" x="20" y="0745">                    }</text>
+    <text xml:space="preserve" x="20" y="0765">                    token governments-or-societies {</text>
+    <text xml:space="preserve" x="20" y="0785">                        &lt;opt-words> governments \s* [',' \s*]? or \s+ societies</text>
+    <text xml:space="preserve" x="20" y="0805">                        &lt;opt-words></text>
+    <text xml:space="preserve" x="20" y="0825">                    }</text>
+    <text xml:space="preserve" x="20" y="0845">                    token political-religious-ideological {</text>
+    <text xml:space="preserve" x="20" y="0865">                        &lt;opt-words> political [',' \s*]? religious [',' \s*]?</text>
+    <text xml:space="preserve" x="20" y="0885">                            or \s+ ideological <opt-words></text>
+    <text xml:space="preserve" x="20" y="0905">                    }</text>
+    <text xml:space="preserve" x="20" y="0925">    </text>
+    <text xml:space="preserve" x="20" y="0945">                    token opt-words {</text>
+    <text xml:space="preserve" x="20" y="0965">                        [ &lt;.non-keyword> ]*</text>
+    <text xml:space="preserve" x="20" y="0985">                    }</text>
+    <text xml:space="preserve" x="20" y="1005">    </text>
+    <text xml:space="preserve" x="20" y="1025">                    token non-keyword {</text>
+    <text xml:space="preserve" x="20" y="1045">                        &lt;!before calculated|fear|terror|coerce|intimidate|</text>
+    <text xml:space="preserve" x="20" y="1065">                        governments|societies|political|religious|ideological&gt;</text>
+    <text xml:space="preserve" x="20" y="1085">                        \w+ | \s+ | ',' | '.'</text>
+    <text xml:space="preserve" x="20" y="1105">                    }</text>
+    <text xml:space="preserve" x="20" y="1125">                }</text>
+    <text xml:space="preserve" x="20" y="1145">            }</text>
+    <text xml:space="preserve" x="20" y="1165">        ],    </text>
+    <text xml:space="preserve" x="20" y="1185">        tags => ["Force Protection", "terrorism"]</text>
+    <text xml:space="preserve" x="20" y="1205">    },</text>
+    <text xml:space="preserve" x="20" y="1225">    {</text>
+    <text xml:space="preserve" x="20" y="1245">        prompt => "Enumerate the 8 factors of terrorism.",</text>
+    <text xml:space="preserve" x="20" y="1265">        responses => [</text>
+    <text xml:space="preserve" x="20" y="1285">            q:to/END/,</text>
+    <text xml:space="preserve" x="20" y="1305">              Are there any terrorist groups in my area?</text>
+    <text xml:space="preserve" x="20" y="1325">              Do they attack Americans?</text>
+    <text xml:space="preserve" x="20" y="1345">              How active are they?</text>
+    <text xml:space="preserve" x="20" y="1365">              Are they violent?</text>
+    <text xml:space="preserve" x="20" y="1385">              What type of attacks are they carrying out?</text>
+    <text xml:space="preserve" x="20" y="1405">              How sophisticated are the attacks?</text>
+    <text xml:space="preserve" x="20" y="1425">              Will the locals warn Americans?</text>
+    <text xml:space="preserve" x="20" y="1445">              Are the attacks predictable?</text>
+    <text xml:space="preserve" x="20" y="1465">              END</text>
+    <text xml:space="preserve" x="20" y="1485">        ],</text>
+    <text xml:space="preserve" x="20" y="1500">        'confirming raku matches' => [],</text>
+    <text xml:space="preserve" x="20" y="1525">        tags => ["Force Protection", "terrorism"]</text>
+    <text xml:space="preserve" x="20" y="1545">    },</text>
+    <text xml:space="preserve" x="20" y="1565">    {</text>
+    <text xml:space="preserve" x="20" y="1585">        prompt => "Additional question",</text>
+    <text xml:space="preserve" x="20" y="1600">        responses => [</text>
+    <text xml:space="preserve" x="20" y="1625">            q:to/END/,</text>
+    <text xml:space="preserve" x="20" y="1645">This is the response to the third flashcard.</text>
+    <text xml:space="preserve" x="20" y="1665">It can be multi-line as well!</text>
+    <text xml:space="preserve" x="20" y="1700">END</text>
+    <text xml:space="preserve" x="20" y="1725">        ],</text>
+    <text xml:space="preserve" x="20" y="1745">        'confirming raku matches' => [],</text>
+    <text xml:space="preserve" x="20" y="1765">        tags => ["misc"]</text>
+    <text xml:space="preserve" x="20" y="1785">    }</text>
+    <text xml:space="preserve" x="20" y="1800">);</text>
+
+  </g>
+
+
+</svg>
+
+</body>
+</html>
+

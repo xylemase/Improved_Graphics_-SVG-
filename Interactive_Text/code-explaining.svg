@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Code Explanation via SVG</title>
+</head>
+<body>
+
+<svg width="600" height="200"
+     viewBox="0 0 600 200"
+     xmlns="http://www.w3.org/2000/svg">
+
+  <style>
+    /* Hover blocks are initially transparent */
+    .hover-block {
+      fill: transparent;
+      transition: fill 0.2s;
+    }
+    /* On hover, slightly gray the region */
+    .hover-block:hover {
+      fill: #e0e0e0;
+    }
+    text {
+      font-family: monospace;
+      font-size: 14px;
+    }
+  </style>
+
+  <!-- 
+    1) Top-level group representing the entire function definition 
+       - The rectangle extends ~570px to the right (x=5, width=570)
+       - Enough to show an obvious region to the right of the text
+  -->
+  <g id="functionDefinition">
+    <rect class="hover-block"
+          x="5" y="5"
+          width="570" height="140">
+      <title>Subroutine Definition: “myFunc”</title>
+    </rect>
+
+    <!-- Code text lines -->
+    <text x="20" y="25">function myFunc(arg) {</text>
+    <text x="20" y="45">    if (arg &gt; 0) {</text>
+    <text x="20" y="65">        console.log("Positive!");</text>
+    <text x="20" y="85">    } else {</text>
+    <text x="20" y="105">        console.log("Non-positive");</text>
+    <text x="20" y="125">    }</text>
+    <text x="20" y="145">}</text>
+  </g>
+
+  <!-- 
+    2) Nested group highlighting the 'if' statement 
+       - This rectangle is slightly shorter in height (covers y=35..85)
+       - Extends similarly far to the right (width=560 instead of 570)
+  -->
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="35"
+          width="560" height="50">
+      <title>If condition: checks if “arg” is greater than 0</title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+</svg>
+
+</body>
+</html>
+

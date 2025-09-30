@@ -1,0 +1,84 @@
+strict digraph "main"
+{
+    layout="dot";
+    fontname="Arial"
+    rankdir="RL";
+    splines="ortho";
+    ranksep=.5;
+    fillcolor=white;
+    style=filled
+    shape="rect"
+
+    node[ shape="rect"; style = filled; fillcolor = white; ];
+
+subgraph Enemy_Cyber_Force {
+    rank = same; 
+    
+    {ECF  [fontname="Arial" label = "ENEMY CYBER FORCE" tooltip = "L" fillcolor = red;]; }
+}
+
+//{aCC -> aDO -> aCS -> aXO -> aSEL -> aCLO}
+subgraph cluster_Mission_System_Boundary {
+    rank = different;
+    fontname="Arial" 
+    label="Mission System Boundary"
+    subgraph cluster_Tap_Aggregator {
+        rank = same;   
+        {aCC  [label = "Gigamon Aggregator" tooltip = "L"]; }
+    }
+
+     subgraph cluster_Tap_Aggregator {
+        rank = same;   
+        {aCC  [label = "Mission System Operators Sensor Owners" tooltip = "L"]; }
+    }
+
+  
+    subgraph cluster_Mission_System_Components {
+        label = "Mission System Components"
+        ba [shape = circle fixedsize=true width=0.90 fontname="Arial" label = "Firewall" tooltip = "Designs and implements security measures for systems."];
+        bb [shape = circle fixedsize=true width=0.90 fontname="Arial" label = "Server" tooltip = "Conducts incident response and threat analysis."];
+        bf [shape = circle fixedsize=true width=0.90 fontname="Arial" label = "Client" tooltip = "Conducts detailed analysis and investigation on incidents."];
+        bg [shape = circle fixedsize=true width=0.90 fontname="Arial" label = "Device" tooltip = "Conducts physical security assessments and checks."];
+        bh [shape = rectangle fixedsize=true width=2.0 fontname="Arial" label = "Gigamon Tap" tooltip = "Conducts physical security assessments and checks."];
+        bi [shape = rectangle fixedsize=true width=2.0 fontname="Arial" label = "Gigamon Tap" tooltip = "Conducts physical security assessments and checks."];
+        bj [shape = rectangle fixedsize=true width=2.0 fontname="Arial" label = "Gigamon Tap" tooltip = "Conducts physical security assessments and checks."];
+        bk [shape = rectangle fixedsize=true width=2.0 fontname="Arial" label = "Gigamon Tap" tooltip = "Conducts physical security assessments and checks."];
+
+
+
+
+
+        subgraph cluster_Kraken{
+            rank = same;   
+            {aCC  [label = "Gigamon Tap" tooltip = "L"]; }
+        }
+        
+        subgraph cluster_Sensors_01{
+            rank = same;   
+            {CS1  [label = "Gigamon/Tap" tooltip = "L"]; }
+        }
+        subgraph cluster_Sensors_02{
+            rank = same;   
+            {CS2  [label = "Gigamon/Tap" tooltip = "L"]; }
+        }
+        subgraph cluster_Sensors_03{
+            rank = same;   
+            {CS3  [label = "Gigamon/Tap" tooltip = "L"]; }
+        }
+        subgraph cluster_Sensors_04{
+            rank = same;   
+            {CS4  [label = "Gigamon/Tap" tooltip = "L"]; }
+        }
+    }
+}
+
+
+
+        bl [shape = rectangle fixedsize=true width=2.0 fontname="Arial" label = "Mantecore" tooltip = "Mantecore"];
+
+
+
+
+
+
+}

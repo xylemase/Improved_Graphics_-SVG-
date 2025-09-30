@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Code Sample</title>
+    </head>
+    <body>
+<svg xmlns="https://www.w3.org/2000/svg"
+     xml:lang="en-GB" width="8.25in" height="8in">
+     <title>Raku statement to be EVAL'd as a test of the user's response.</title>
+     <desc>, Annotated</desc>
+     <style>
+         svg {
+             font-family: "Courier New";
+             font-size: 12pt;
+         }
+     </style>
+     <rect fill="#EEE" width="100%" height="100%" />
+     <text>
+<tspan dy="1.2em" x=10 >
+-> 
+<title>"->" The code snippet introduces a "pointy block" starting with an 
+arrow composed of a dash ("-") and a greater-than (">"). This is Raku(Perl6)'s 
+convention to introduce a "lambda". A lambda is a computer science-y term
+denoting a un-named function often defined at the point of use. Lambdas are not
+specific to Raku, but are also used in Python, Lisp, Java, JavaScript and other
+languages. The rest of this code snippet (and all raw code snippets that 
+follow) conform to this convention.  
+</title>
+</tspan>
+<tspan>
+$input 
+<title>"Dollar input" ("$input") is the formal variable of this lambda function,
+"formal" is meant in the sense that it provides a form, similar to a fill-in 
+form. What is significant here is that there be some variable. The actual name
+is not consequential other than that it be consistent through the function, 
+and, ideally, that it be somewhat explanatory. The name "input" conforms to the
+fact that this will hold the end-user's input, or response.
+</title>
+</tspan>
+<tspan>
+{
+<title>"{" The curly bracket opens the function body, which continues to the end
+of the code snippet, where it is closed by a closing curly bracket. 
+</title>
+</tspan>
+<tspan dx=-10>
+my 
+<title>"my" is specific to the Perl family of languages. It introduces the
+first use of any variable not in a formal variable context, and helps ensure
+that there will be no conflict with a same-named variable in a calling
+function.
+</title>
+</tspan>
+<tspan>
+@newset
+<title>"@newset", as denoted by the "@" sigil is an array, or "iterable" variable. It is gieven the name "newset" in this instance, because will hold a new set.
+The new set will be passed into it from the expression to the right by agency
+of the equal sign "=". The fact that this token appears on the left of the
+assignment operator makes it an "l-value".
+</title>
+</tspan>
+<tspan>
+=
+<title>"=" the equal sign appears here as an assignment operator,</title>
+</tspan>
+</tspan>
+<tspan>
+(
+<title>"(" the opening paren begins a grouping that evaluates to an array,
+that can then be expressed through the .Set method, appended after the closing
+paren. The .Set method is explained in detail further on.</title>
+</tspan>
+<tspan>
+split(/<[;,\\s]>+/,
+<title>"split" is a function that will separate, into elements of an array,
+the terms between delimiters of the string typed in by the end-user. As a 
+function, it must be immediately followed by the opening paren for the 
+"signature". Note that the value  </title>
+</tspan>
+
+<tspan dy="1.2em" x=10 >
+$input).map: *.lc).Set; @newset == set <unanimity majority plurality>;}</tspan>
+<title>This line starts with "sub", because it introduces a Raku subroutine.
+
+The subroutine is named `MAIN`. When a `MAIN` exists, it is the entry
+point for the whole program. It isn't absolutely necessary to have a
+MAIN in a Raku program, but in Raku, associating a formal variable
+with the MAIN subroutine causes the program to take an argument when
+the program name is invoked on the command line.
+
+The formal variable, in this case named `$orig_html_file` stores the
+value of the command line argument. This is a feature that serves my
+purpose to use this script as a general purpose tool for inserting SVGs
+into arbitrary HTML files. 
+
+Following the argument list for `MAIN` is the opening curly bracket
+that starts the block that defines `MAIN`.
+</title>
+</tspan
+</svg>         
+</body>
